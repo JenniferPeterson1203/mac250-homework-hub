@@ -1,5 +1,23 @@
 let allAssignments = [];
 
+// Format SQLite datetime ("2026-11-19 23:59:00") into "Nov 19, 2026 at 11:59 PM"
+function formatDueDate(dateStr) {
+  if (!dateStr) return '';
+  const dateObj = new Date(dateStr.replace(' ', 'T'));
+  if (isNaN(dateObj)) return dateStr;
+
+  const datePart = dateObj.toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric'
+  });
+  const timePart = dateObj.toLocaleTimeString('en-US', {
+    hour: 'numeric',
+    minute: '2-digit'
+  });
+  return `${datePart} at ${timePart}`;
+}
+
 // Load dropdown options (Courses and Platforms)
 async function loadOptions() {
   const res = await fetch('/api/options');
@@ -68,7 +86,7 @@ function renderTable() {
         <td><strong>${a.title}</strong><br><small class="subtext">${a.description || ''}</small></td>
         <td>${a.platform_name}</td>
         <td><span class="badge ${a.submission_format === 'Paper' ? 'badge-paper' : 'badge-digital'}">${a.submission_format}</span></td>
-        <td>${a.due_date.replace('T', ' ')}</td>
+        <td>${formatDueDate(a.due_date)}</td>
         <td><span class="badge badge-${a.priority.toLowerCase()}">${a.priority}</span></td>
         <td>
           <select onchange="updateStatus(${a.assignment_id}, this.value)">
