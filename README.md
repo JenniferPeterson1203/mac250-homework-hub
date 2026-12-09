@@ -27,9 +27,19 @@ homework-hub/
 │   └── server.js           # Node.js + Express REST API
 ├── Frontend/
 │   └── public/
-│       ├── index.html      # Dashboard UI
-│       ├── styles.css      # Styling
-│       └── app.js          # Frontend fetch & filtering logic
+│       ├── index.html
+│       ├── styles/
+│       │   └── main.css
+│       └── js/
+│           ├── main.js
+│           ├── api/
+│           │   └── assignmentsApi.js
+│           ├── components/
+│           │   ├── assignmentForm.js
+│           │   ├── assignmentTable.js
+│           │   └── filterBar.js
+│           └── utils/
+│               └── formatters.js
 └── docs/
     ├── homework_hub.dbml           # Conceptual ERD in DBML
     ├── homework_hub_erd.pdf        # Exported visual ERD diagram
