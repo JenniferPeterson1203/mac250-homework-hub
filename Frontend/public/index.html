@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Homework Hub | Unified Assignment Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Homework Hub</h1>
+        <p>Unified Digital &amp; Paper Assignment Tracker (MAC 250 Final Project)</p>
+      </div>
+      <div id="stats" class="header-stats"></div>
+    </header>
+
+    <div class="card">
+      <h2>Add New Assignment</h2>
+      <form id="assignmentForm">
+        <div class="form-grid">
+          <div>
+            <label for="courseSelect">Course &amp; Student</label>
+            <select id="courseSelect" required>
+              <option value="" disabled selected>-- Select Course &amp; Student --</option>
+            </select>
+          </div>
+          <div>
+            <label for="platformSelect">Platform / Source</label>
+            <select id="platformSelect" required>
+              <option value="" disabled selected>-- Select Platform --</option>
+            </select>
+          </div>
+          <div>
+            <label for="titleInput">Assignment Title</label>
+            <input type="text" id="titleInput" placeholder="e.g., Chapter 4 Problem Set" required />
+          </div>
+          <div>
+            <label for="formatSelect">Submission Format</label>
+            <select id="formatSelect" required>
+              <option value="" disabled selected>-- Select Format --</option>
+              <option value="Digital">Digital</option>
+              <option value="Paper">Paper</option>
+            </select>
+          </div>
+          <div>
+            <label for="prioritySelect">Priority</label>
+            <select id="prioritySelect" required>
+              <option value="" disabled selected>-- Select Priority --</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+          <div>
+            <label for="dueDateInput">Due Date &amp; Time</label>
+            <input type="datetime-local" id="dueDateInput" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="descInput">Notes / Description (Optional)</label>
+          <input type="text" id="descInput" placeholder="e.g., Printed packet handed out in class" />
+        </div>
+        <div class="form-actions">
+          <button type="submit">+ Add Assignment</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>All Assignments</h2>
+      <div class="filters">
+        <select id="studentFilter">
+          <option value="ALL">All Students</option>
+        </select>
+        <select id="formatFilter">
+          <option value="ALL">All Formats (Digital &amp; Paper)</option>
+          <option value="Digital">Digital Only</option>
+          <option value="Paper">Paper Only</option>
+        </select>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>Course</th>
+              <th>Assignment</th>
+              <th>Platform</th>
+              <th>Format</th>
+              <th>Due Date</th>
+              <th>Priority</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="assignmentsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
